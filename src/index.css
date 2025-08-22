@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: 240 80% 60%;
+  --accent: 200 90% 55%;
+  --bg: 230 15% 10%;
+  --surface: 230 15% 15%;
+  --text: 0 0% 90%;
+  --muted: 0 0% 70%;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-[hsl(var(--bg))] text-[hsl(var(--text))] antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .display {
+    @apply text-5xl font-bold;
+  }
+  .heading {
+    @apply text-3xl font-semibold;
+  }
+  .body {
+    @apply text-base leading-7;
+  }
+  .caption {
+    @apply text-sm font-medium;
+  }
+  .card-shadow {
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .modal-shadow {
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+}
+
+.gradient-border {
+  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  padding: 1px;
+  border-radius: var(--radius-md);
+}
+
+.gradient-border > div {
+  background: hsl(var(--surface));
+  border-radius: calc(var(--radius-md) - 1px);
+  height: 100%;
+  width: 100%;
+}
+
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+
+/* Pulse animation for live updates */
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.6);
+  }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
